@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thesis grade calculator</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pine:#0d2a1f;--pine2:#143a2b;--card:light-dark(#ffffff,#10251c);--ink:light-dark(#18231d,#eef3ef);--mute:light-dark(#5d6b63,#a9bbb0);--line:light-dark(#e3e8e4,#24473a);--gold:#c9a24a;--red:#c62828;--field:light-dark(#f6f8f6,#0a1b14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--pine);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+header{color:#f3efe2;text-align:center;padding:0 16px 34px;background:radial-gradient(120% 90% at 50% 0,#1d4a37 0,var(--pine) 70%)}
+.lights{display:flex;justify-content:space-between;max-width:980px;margin:0 auto;padding:18px 10px 0;position:relative}
+.lights::before{content:"";position:absolute;left:0;right:0;top:16px;height:1px;background:linear-gradient(90deg,transparent,#5f8572 15%,#5f8572 85%,transparent)}
+.b{width:9px;height:14px;border-radius:50% 50% 45% 45%;margin-top:4px;background:var(--c);box-shadow:0 0 10px 2px var(--c);animation:tw 1.6s ease-in-out infinite alternate}
+.b:nth-child(4n+1){--c:#ff6b6b}.b:nth-child(4n+2){--c:#ffd76e;animation-delay:.4s}.b:nth-child(4n+3){--c:#7fd8ff;animation-delay:.8s}.b:nth-child(4n){--c:#93f5a6;animation-delay:1.2s}
+@keyframes tw{0%,35%{opacity:1}100%{opacity:.3;box-shadow:0 0 2px 0 var(--c)}}
+.kicker{margin:30px 0 4px;font-size:14px;letter-spacing:.02em;color:#c8d6cd}
+h1{font:700 clamp(34px,6vw,54px)/1.05 "Cormorant Garamond",Georgia,serif;margin:0;color:#fbf7ea}
+.rule{width:64px;height:1px;background:var(--gold);margin:18px auto}
+.who{margin:0 auto;max-width:640px;color:#dfe8e2}
+.who b{font-weight:600;color:#fff}
+.who i{font-family:"Cormorant Garamond",Georgia,serif;font-size:21px;font-style:italic;display:block;margin-top:2px;color:#f3e7c4}
+.role{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.role button{font:500 15px Inter,sans-serif;padding:10px 20px;border-radius:999px;border:1px solid #5f8572;background:transparent;color:#eef3ef;cursor:pointer;min-height:44px}
+.role button[aria-pressed=true]{background:#f3efe2;color:var(--pine);border-color:#f3efe2}
+main{max-width:860px;margin:-6px auto 0;padding:0 16px 56px}
+.card{background:var(--card);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:18px 28px;padding:26px 30px;border-bottom:1px solid var(--line)}
+.row h2{font:700 23px/1.2 "Cormorant Garamond",Georgia,serif;margin:0 0 6px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.row h2 span{font:600 12px Inter,sans-serif;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 9px;white-space:nowrap}
+.row p{margin:0;color:var(--mute);font-size:14.5px;line-height:1.6}
+.sc{display:flex;flex-direction:column;align-items:flex-end;gap:6px;padding-top:4px}
+.sc label{font-size:12px;color:var(--mute)}
+input{font:600 22px Inter,sans-serif;width:112px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--field);color:var(--ink);text-align:center}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.25)}
+input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(198,40,40,.18)}
+.pts{font-size:13px;color:var(--mute)}
+.pts b{color:var(--ink);font-weight:600}
+.sum{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;padding:26px 30px;background:light-dark(#f7f5ee,#0b1f17)}
+.calc{font:600 17px Inter,sans-serif;background:var(--red);color:#fff;border:0;border-radius:12px;padding:15px 32px;min-height:52px;cursor:pointer;box-shadow:0 6px 18px rgba(198,40,40,.35)}
+.calc:hover{background:#b71f1f}
+.total{flex:0 0 auto;text-align:right}
+.total span{display:block;font-size:13px;color:var(--mute)}
+.total strong{font:700 52px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
+.total small{font:500 18px Inter,sans-serif;color:var(--mute)}
+.msg{color:var(--red);margin:0;padding:0 30px;min-height:0}
+.msg:not(:empty){padding:0 30px 18px;background:light-dark(#f7f5ee,#0b1f17)}
+.next{text-align:center;margin-top:28px;color:#c8d6cd}
+.go{display:block;flex:1 1 260px;background:var(--red);color:#fff;font:600 18px Inter,sans-serif;text-align:center;text-decoration:none;padding:18px 24px;border-radius:12px;min-height:56px;box-shadow:0 6px 18px rgba(198,40,40,.35)}.go:hover{background:#b71f1f}
+.go[aria-disabled=true]{opacity:.6;cursor:not-allowed}
+.note{font-size:13.5px;max-width:640px;margin:16px auto 0;text-align:center;color:#c8d6cd}
+.calc:focus-visible,.go:focus-visible,.role button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr);padding:22px 20px}.sc{flex-direction:row;align-items:center;justify-content:space-between}.sum{padding:22px 20px}.total{text-align:left}.go{flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.b{animation:none}}
+</style>
+</head>
+<body>
+<header>
+<div class="lights" aria-hidden="true" id="lights"></div>
+<p class="kicker" id="kick">ISM · Economics and Data Analytics</p>
+<h1>Thesis grade calculator</h1>
+<div class="rule"></div>
+<p class="who" id="who">Score each criterion from 0 to 10; the total updates as you type. Then confirm and continue to the evaluation form.</p>
+<div class="role" id="role" role="group" aria-label="Your role">
+<button type="button" data-r="a" aria-pressed="false">I am the advisor</button>
+<button type="button" data-r="r" aria-pressed="false">I am the reviewer</button>
+</div>
+</header>
+<main>
+<div class="card">
+<div id="rows"></div>
+<div class="sum">
+<a class="go" id="go" href="#" aria-disabled="true">Confirm and continue to evaluation →</a>
+<div class="total"><span>Total grade, weighted</span><strong id="tot">–</strong> <small>/ 10</small></div>
+</div>
+<p class="msg" id="msg" role="status"></p>
+</div>
+<p class="note">The total updates as you type. The form opens with these scores and the total filled in; you can still change them there and add your comments. If the form asks “Create a new draft?”, choose <b>New draft</b>.</p>
+</main>
+<script>
+{
+const C=[
+["Clarity and coherence of the topic, aim and objectives",5,"r52cbc5de493b4de39b754fa1a89693ee","Thesis aim clearly describes the result that is wanted to achieve, and closely relates to thesis topic. Thesis objectives add to the aim and explain how it will be achieved."],
+["Literature review and theoretical framework",30,"re7a17c1fd9744f35a6d90ed3a1244848","The literature on a selected topic is described, definitions and explanations of the terms are provided, the selected problem is analysed on a theoretical level. This part should describe and synthesize opinions of various academics and experts on analysed problem as well as possible variables. It could also review the methodological aspects or data analytics tools to be used for addressing the research problem."],
+["Research methodology and empirics",30,"rf160ee49472b461ab090e9d87fffe9f8","This section should be based on key takeaways from literature analysis that provide proper grounding for choosing relevant empirical research methodology for the subject. Selection of the method should depend on the aim of the thesis and character of the research question addressed. Conducting the empirical research part, statistical data analysis (regression analysis, factor analysis, multi-factor analysis, correlation analysis, causality analysis, etc.), simulation, case study as well as other methods should be generally employed, depending on the focus of the paper."],
+["Discussion / proof of concept, conclusions",30,"r7886cdbf920949eeb2c0954d4ed9086a","This section should be aimed at discussing the research findings and emphasizing the scale and extent of solving the main problem or research question addressed. Here the author has to demonstrate in what aspects the results add value in the specific domain of research, how the results contribute to the existing theory as well as the policies or practical implications for solving the problem stated in the introduction. Conclusions are well structured and provide results of every thesis part, correspond to the objectives formulated in the introduction. Conclusions are clear, formulated without additional arguments and do not repeat conclusions of other authors."],
+["General impression",5,"rfa551640c5494a79b7dc4c99a722dc13","Thesis is coherent, parts relate to each other. Compliance with volume, editorial style and language proficiency requirements is obvious."]];
+const F={a:"huXYmgnvBEWj209-o0pIg63Aquoi4WZIszmnwl455W9UOUU1WDk5UzMxNklUSTY2N0Y2N1VJMUtKUi4u",r:"huXYmgnvBEWj209-o0pIg63Aquoi4WZIszmnwl455W9URjEwQVZBWVZXQTlGQ002UkdZRDk1SjJGTC4u"};
+const QTOT={a:"rd08a4247d19843928bbd331190031935",r:"rd58434b2bb7f44ab88a01c1bfb9346d1"};
+const QS="rd7521b074a1947d4a48ef68211fdf72c",QT="r1703fb2e7bfc4919884e424a1e6f5c5c";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+$("lights").innerHTML=Array.from({length:24},()=>'<i class="b"></i>').join("");
+$("rows").innerHTML=C.map((c,i)=>`<div class="row"><div><h2>${i+1}. ${c[0]} <span>weight ${c[1]}%</span></h2><p>${c[3]}</p></div><div class="sc"><label for="s${i}">Score 0–10</label><input id="s${i}" inputmode="decimal" autocomplete="off" placeholder="–"><div class="pts">Points <b id="p${i}">–</b></div></div></div>`).join("");
+let role="",student="",title="",done=false;
+function readHash(){
+  const h=location.hash.slice(1),m=/^([ar])-([0-9a-f]*)$/.exec(h);
+  if(m){role=m[1];try{const t=new TextDecoder().decode(new Uint8Array((m[2].match(/../g)||[]).map(x=>parseInt(x,16))));[student="",title=""]=t.split("\n");}catch(e){}}
+  else if(h==="a"||h==="r")role=h;
+}
+function showWho(){
+  if(student){$("who").innerHTML=`<b>${esc(student)}</b>${title?`<i>${esc(title)}</i>`:""}`;$("role").hidden=!!role;}
+  if(role)$("kick").textContent=(role==="a"?"Advisor":"Reviewer")+"’s evaluation · ISM Economics and Data Analytics";
+  for(const b of $("role").querySelectorAll("button"))b.setAttribute("aria-pressed",b.dataset.r===role);
+}
+function val(i){const t=$("s"+i).value.trim().replace(",",".");if(t==="")return null;const v=Number(t);return Number.isFinite(v)&&v>=0&&v<=10?v:NaN;}
+function calc(show){
+  let tot=0,ok=true,miss=0;
+  C.forEach((c,i)=>{const v=val(i);$("s"+i).classList.toggle("bad",Number.isNaN(v));
+    if(v===null||Number.isNaN(v)){ok=false;if(v===null)miss++;$("p"+i).textContent="–";}
+    else{const p=v*c[1]/100;tot+=p;$("p"+i).textContent=p.toFixed(2);}});
+  $("tot").textContent=ok?tot.toFixed(2):"–";
+  let m="";
+  if(show)m=ok?(role?"":"Please choose advisor or reviewer at the top."):miss?"Please fill in all five scores.":"Scores must be numbers from 0 to 10, for example 7,5.";
+  if(show||!m)$("msg").textContent=m;
+  done=ok&&!!role;
+  const go=$("go");go.setAttribute("aria-disabled",!done);
+  if(done){const p=new URLSearchParams({id:F[role]});if(student)p.set(QS,student);if(title)p.set(QT,title);C.forEach((c,i)=>p.set(c[2],String(val(i))));p.set(QTOT[role],tot.toFixed(2));go.href="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?"+p.toString().replace(/\+/g,"%20");}
+  else go.href="#";
+}
+$("rows").addEventListener("input",()=>calc(false));
+$("rows").addEventListener("keydown",e=>{if(e.key==="Enter")calc(true);});
+$("role").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;role=b.dataset.r;showWho();calc(false);});
+$("go").addEventListener("click",e=>{if(!done){e.preventDefault();calc(true);$("msg").scrollIntoView({block:"center",behavior:"smooth"});}});
+readHash();showWho();calc(false);
+window.addEventListener("hashchange",()=>{role="";student="";title="";readHash();showWho();calc(false);});
+}
+</script>
+</body>
+</html>
