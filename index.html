@@ -8,50 +8,57 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--pine:#0d2a1f;--card:light-dark(#ffffff,#10251c);--ink:light-dark(#18231d,#eef3ef);--mute:light-dark(#5d6b63,#a9bbb0);--line:light-dark(#e3e8e4,#24473a);--head:light-dark(#f4f6f3,#0c1f17);--gold:#c9a24a;--red:#c62828;--field:light-dark(#f6f8f6,#0a1b14);--d:clamp(11px,1.55vh,13px)}
+:root{color-scheme:light dark;--pine:#0d2a1f;--card:light-dark(#fdfbf6,#10251c);--ink:light-dark(#1b2620,#eef3ef);--mute:light-dark(#6b7568,#a9bbb0);--line:light-dark(#ebe5d6,#24473a);--gold:#b8923c;--gold2:light-dark(#9c7a2e,#d9b866);--red:#b3202a;--field:light-dark(#ffffff,#0a1b14);--d:13px}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 70% at 50% 0,#1d4a37 0,var(--pine) 65%);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:clamp(8px,1.6vh,18px) 16px;overflow-x:clip}
+body{margin:0;background:radial-gradient(110% 75% at 50% 0,#1c4634 0,var(--pine) 62%,#0a2018 100%);color:var(--ink);font:14px/1.45 Inter,system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;padding:clamp(8px,1.6vh,18px) 16px;overflow-x:clip}
 header{color:#f3efe2;text-align:center;flex:none}
-.kicker{margin:0;font-size:12.5px;letter-spacing:.02em;color:#c8d6cd}
-h1{font:700 clamp(26px,4.2vh,40px)/1.05 "Cormorant Garamond",Georgia,serif;margin:2px 0 4px;color:#fbf7ea}
+.kicker{margin:0;font:500 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#b9cbbf}
+h1{font:600 clamp(28px,4.4vh,42px)/1.05 "Cormorant Garamond",Georgia,serif;margin:4px 0 2px;color:#fbf7ea;letter-spacing:.01em}
+.orn{display:flex;align-items:center;justify-content:center;gap:10px;color:var(--gold);margin:5px 0 4px;font-size:9px;line-height:1}
+.orn::before,.orn::after{content:"";width:56px;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.orn::after{transform:scaleX(-1)}
 .who{margin:0;color:#dfe8e2;font-size:14px}
-.who b{font-weight:600;color:#fff}
-.who i{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;font-style:italic;color:#f3e7c4}
-.who .sep{color:var(--gold);margin:0 8px}
+.who b{font-weight:500;color:#fff;letter-spacing:.01em}
+.who i{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;font-style:italic;color:#f0e2bb}
+.who .sep{color:var(--gold);margin:0 10px}
 .role{display:flex;justify-content:center;gap:8px;margin-top:8px;flex-wrap:wrap}
-.role button{font:500 14px Inter,sans-serif;padding:6px 16px;border-radius:999px;border:1px solid #5f8572;background:transparent;color:#eef3ef;cursor:pointer;min-height:36px}
+.role button{font:500 13px Inter,sans-serif;padding:6px 16px;border-radius:999px;border:1px solid #5f8572;background:transparent;color:#eef3ef;cursor:pointer;min-height:36px}
 .role button[aria-pressed=true]{background:#f3efe2;color:var(--pine);border-color:#f3efe2}
-.frame{position:relative;width:100%;max-width:1180px;margin-top:clamp(10px,2vh,20px);padding:20px;flex:none}
-.wire{position:absolute;inset:10px;border:1px solid #5f8572;border-radius:22px;pointer-events:none}
-.b{position:absolute;width:8px;height:12px;margin:-6px 0 0 -4px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 9px 2px var(--c);animation:tw 1.6s ease-in-out infinite alternate;pointer-events:none}
-.b:nth-child(4n+1){--c:#ff6b6b}.b:nth-child(4n+2){--c:#ffd76e;animation-delay:.4s}.b:nth-child(4n+3){--c:#7fd8ff;animation-delay:.8s}.b:nth-child(4n){--c:#93f5a6;animation-delay:1.2s}
-@keyframes tw{0%,35%{opacity:1}100%{opacity:.3;box-shadow:0 0 2px 0 var(--c)}}
-.card{position:relative;background:var(--card);border-radius:14px;box-shadow:0 20px 50px rgba(0,0,0,.35);overflow:hidden}
-table{width:100%;border-collapse:collapse;table-layout:fixed}
-th{font:600 11px Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em;color:var(--mute);background:var(--head);text-align:left;padding:6px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}
+.frame{position:relative;width:100%;max-width:1180px;margin-top:clamp(8px,1.6vh,16px);padding:clamp(26px,4.2vh,36px) 36px;flex:none}
+#wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.b{position:absolute;width:7px;height:11px;margin:-5.5px 0 0 -3.5px;border-radius:50% 50% 45% 45%;background:var(--c);box-shadow:0 0 8px 2px var(--c);animation:tw 1.8s ease-in-out infinite alternate;pointer-events:none}
+.b:nth-child(4n+1){--c:#ff7070}.b:nth-child(4n+2){--c:#ffd978;animation-delay:.45s}.b:nth-child(4n+3){--c:#86dcff;animation-delay:.9s}.b:nth-child(4n){--c:#98f3aa;animation-delay:1.35s}
+@keyframes tw{0%,35%{opacity:1}100%{opacity:.28;box-shadow:0 0 2px 0 var(--c)}}
+.card{position:relative;background:var(--card);border-radius:12px;box-shadow:0 28px 60px rgba(0,0,0,.38),0 0 0 1px rgba(184,146,60,.25);padding:6px 22px 4px}
+.card::before{content:"";position:absolute;inset:6px;border:1px solid light-dark(rgba(184,146,60,.28),rgba(217,184,102,.2));border-radius:8px;pointer-events:none}
+table{width:100%;border-collapse:collapse;table-layout:fixed;position:relative}
+th{font:600 13px "Cormorant Garamond",Georgia,serif;text-transform:uppercase;letter-spacing:.16em;color:var(--gold2);text-align:left;padding:10px 10px 7px;white-space:nowrap;border-bottom:1px solid var(--gold)}
 th.n,td.n{text-align:center}
-td{padding:clamp(4px,.9vh,9px) 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+td{padding:clamp(4px,.85vh,9px) 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.cg{display:grid;grid-template-columns:28px 1fr;column-gap:4px}
+.cg .k{grid-row:span 2;font:600 22px/1.05 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--gold)}
 td.c b{display:block;font:700 clamp(15px,2.1vh,18px)/1.2 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
-td.c p{margin:2px 0 0;color:var(--mute);font-size:var(--d);line-height:1.38}
-.w{font:600 12px Inter,sans-serif;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 8px;white-space:nowrap}
-input{font:600 18px Inter,sans-serif;width:78px;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:var(--field);color:var(--ink);text-align:center}
-input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,162,74,.25)}
-input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(198,40,40,.18)}
-.pts{font:600 15px Inter,sans-serif;font-variant-numeric:tabular-nums}
-tfoot td{background:light-dark(#f7f5ee,#0b1f17);border-bottom:0;padding:8px 12px}
-.go{display:block;background:var(--red);color:#fff;font:600 16px Inter,sans-serif;text-align:center;text-decoration:none;padding:11px 20px;border-radius:11px;box-shadow:0 6px 18px rgba(198,40,40,.35)}
-.go:hover{background:#b71f1f}
-.go[aria-disabled=true]{opacity:.6;cursor:not-allowed}
-.tl{font-size:12px;color:var(--mute);text-align:right;line-height:1.2}
-.tot{white-space:nowrap;font:700 34px/1 "Cormorant Garamond",Georgia,serif;color:var(--ink)}
-.tot small{font:500 14px Inter,sans-serif;color:var(--mute)}
-.msg{color:var(--red);margin:0;font-size:13px}
-.msg:not(:empty){padding:6px 12px;background:light-dark(#f7f5ee,#0b1f17)}
-.note{font-size:12px;max-width:900px;margin:clamp(2px,.8vh,8px) 0 0;text-align:center;color:#c8d6cd;flex:none}
+td.c p{margin:1px 0 0;color:var(--mute);font-size:var(--d);line-height:1.4}
+.w{font:italic 600 18px "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--gold2);white-space:nowrap}
+input{font:600 22px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;width:74px;padding:5px 6px;border-radius:8px;border:1px solid light-dark(#ddd4bf,#2c5243);background:var(--field);color:var(--ink);text-align:center;transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:light-dark(#c9bfa8,#4d6e60)}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,146,60,.2)}
+input.bad{border-color:var(--red);box-shadow:0 0 0 3px rgba(179,32,42,.15)}
+.pts{font:600 20px "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+tfoot td{border-bottom:0;padding:12px 10px 10px}
+.go{display:block;background:linear-gradient(180deg,#c42a33,#a51b25);color:#fff;font:600 15px Inter,sans-serif;letter-spacing:.03em;text-align:center;text-decoration:none;padding:12px 20px;border-radius:10px;box-shadow:0 8px 20px rgba(165,27,37,.28),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .12s,box-shadow .12s}
+.go:hover{transform:translateY(-1px);box-shadow:0 12px 24px rgba(165,27,37,.34),inset 0 1px 0 rgba(255,255,255,.18)}
+.go[aria-disabled=true]{opacity:.55;cursor:not-allowed;transform:none}
+.tl{font:600 12px "Cormorant Garamond",Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);text-align:right;line-height:1.25}
+.tot{white-space:nowrap;font:700 40px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--ink)}
+.tot small{font:500 16px "Cormorant Garamond",Georgia,serif;color:var(--mute)}
+.msg{color:var(--red);margin:0;font-size:13px;text-align:center}
+.msg:not(:empty){padding:0 0 8px}
+.note{font-size:12px;max-width:900px;margin:clamp(0px,.4vh,6px) 0 0;text-align:center;color:#b9cbbf;flex:none}
 .go:focus-visible,.role button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-@media(max-width:700px){col.w2{display:none}body{padding:12px 8px}.frame{padding:16px}td,th{padding:8px}th.w2,td.w2{display:none}input{width:64px}.who .sep{display:block;height:0;overflow:hidden}}
+@media(max-width:700px){col.w2{display:none}body{padding:12px 8px}.frame{padding:22px}.card{padding:4px 10px}td,th{padding:8px 6px}th.w2,td.w2{display:none}input{width:60px}.who .sep{display:block;height:0;overflow:hidden}}
 @media(prefers-reduced-motion:reduce){.b{animation:none}}
 </style>
 </head>
@@ -59,6 +66,7 @@ tfoot td{background:light-dark(#f7f5ee,#0b1f17);border-bottom:0;padding:8px 12px
 <header>
 <p class="kicker" id="kick">ISM · Economics and Data Analytics</p>
 <h1>Thesis grade calculator</h1>
+<div class="orn" aria-hidden="true">✦</div>
 <p class="who" id="who">Score each criterion from 0 to 10; the total updates as you type.</p>
 <div class="role" id="role" role="group" aria-label="Your role">
 <button type="button" data-r="a" aria-pressed="false">I am the advisor</button>
@@ -66,19 +74,19 @@ tfoot td{background:light-dark(#f7f5ee,#0b1f17);border-bottom:0;padding:8px 12px
 </div>
 </header>
 <div class="frame" id="frame">
-<div class="wire" aria-hidden="true"></div>
+<svg id="wire" aria-hidden="true"><rect id="wr" fill="none" stroke="#5f8572" stroke-width="1"/></svg>
 <div id="lights" aria-hidden="true"></div>
 <div class="card">
 <table>
 <colgroup><col><col class="w2" style="width:84px"><col style="width:116px"><col style="width:132px"></colgroup>
 <thead><tr><th>Criterion</th><th class="n w2">Weight</th><th class="n">Score 0–10</th><th class="n">Points</th></tr></thead>
 <tbody id="rows"></tbody>
-<tfoot><tr><td><a class="go" id="go" href="#" aria-disabled="true">Confirm and continue to evaluation →</a></td><td class="w2"></td><td class="tl">Total grade, weighted</td><td class="n"><span class="tot"><span id="tot">–</span> <small>/ 10</small></span></td></tr></tfoot>
+<tfoot><tr><td><a class="go" id="go" href="#" aria-disabled="true">Confirm and continue to evaluation →</a></td><td class="w2"></td><td class="tl">Weighted<br>total</td><td class="n"><span class="tot"><span id="tot">–</span> <small>/ 10</small></span></td></tr></tfoot>
 </table>
 <p class="msg" id="msg" role="status"></p>
 </div>
 </div>
-<p class="note">The form opens with these scores and the total filled in; you can still change them there and add your comments. If Microsoft Forms offers to continue an earlier unfinished response, start a new one so this thesis’s details are filled in.</p>
+<p class="note">Your scores and total carry over to the form, where you add your comments. If Forms offers to resume an unfinished earlier response, start a new one.</p>
 <script>
 {
 const C=[
@@ -92,14 +100,15 @@ const QTOT={a:"rd08a4247d19843928bbd331190031935",r:"rd58434b2bb7f44ab88a01c1bfb
 const QS="rd7521b074a1947d4a48ef68211fdf72c",QT="r1703fb2e7bfc4919884e424a1e6f5c5c";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
-$("rows").innerHTML=C.map((c,i)=>`<tr><td class="c"><b>${i+1}. ${c[0]}</b><p>${c[3]}</p></td><td class="n w2"><span class="w">${c[1]}%</span></td><td class="n"><input id="s${i}" inputmode="decimal" autocomplete="off" placeholder="–" aria-label="Score for ${c[0]}"></td><td class="n pts" id="p${i}">–</td></tr>`).join("");
+$("rows").innerHTML=C.map((c,i)=>`<tr><td class="c"><div class="cg"><span class="k">${i+1}</span><div><b>${c[0]}</b><p>${c[3]}</p></div></div></td><td class="n w2"><span class="w">${c[1]}%</span></td><td class="n"><input id="s${i}" inputmode="decimal" autocomplete="off" placeholder="–" aria-label="Score for ${c[0]}"></td><td class="n pts" id="p${i}">–</td></tr>`).join("");
 function lights(){
-  const f=$("frame"),W=f.clientWidth-20,H=f.clientHeight-20,r=22,gap=34;
-  const per=2*(W+H),n=Math.max(16,Math.round(per/gap)),out=[];
-  for(let k=0;k<n;k++){let d=k*per/n,x,y;
-    if(d<W){x=d;y=0}else if((d-=W)<H){x=W;y=d}else if((d-=H)<W){x=W-d;y=H}else{d-=W;x=0;y=H-d}
-    x=Math.min(Math.max(x,r*.3),W-r*.3);y=Math.min(Math.max(y,r*.3),H-r*.3);
-    out.push(`<i class="b" style="left:${(x+10).toFixed(1)}px;top:${(y+10).toFixed(1)}px"></i>`);}
+  const f=$("frame"),FW=f.clientWidth,FH=f.clientHeight,ins=10,W=FW-2*ins,H=FH-2*ins,r=24;
+  const wr=$("wr");wr.setAttribute("x",ins);wr.setAttribute("y",ins);wr.setAttribute("width",W);wr.setAttribute("height",H);wr.setAttribute("rx",r);
+  const sx=W-2*r,sy=H-2*r,arc=Math.PI*r/2,per=2*(sx+sy)+4*arc,n=Math.max(16,Math.round(per/32)),out=[];
+  const segs=[[sx,t=>[r+t,0]],[arc,t=>{const a=-Math.PI/2+t/r;return[W-r+r*Math.cos(a),r+r*Math.sin(a)]}],[sy,t=>[W,r+t]],[arc,t=>{const a=t/r;return[W-r+r*Math.cos(a),H-r+r*Math.sin(a)]}],
+    [sx,t=>[W-r-t,H]],[arc,t=>{const a=Math.PI/2+t/r;return[r+r*Math.cos(a),H-r+r*Math.sin(a)]}],[sy,t=>[0,H-r-t]],[arc,t=>{const a=Math.PI+t/r;return[r+r*Math.cos(a),r+r*Math.sin(a)]}]];
+  for(let k=0;k<n;k++){let d=(k+.5)*per/n,p;for(const [L,fn] of segs){if(d<=L){p=fn(d);break}d-=L}
+    out.push(`<i class="b" style="left:${(p[0]+ins).toFixed(1)}px;top:${(p[1]+ins).toFixed(1)}px"></i>`);}
   $("lights").innerHTML=out.join("");
 }
 function fit(){
